@@ -1,0 +1,6 @@
+# Copy to /etc/caddy/Caddyfile and replace the domain.
+# Caddy obtains and renews the TLS certificate automatically.
+sentinel.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080
+}

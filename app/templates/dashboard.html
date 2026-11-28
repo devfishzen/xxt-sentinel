@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>{{ app_name }}</title>
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <div class="sidebar-head">
+        <button class="brand brand-on-dark brand-button" type="button"
+                data-action="goto" data-view="overview" aria-label="{{ app_name }} 首页">
+          <span class="brand-mark" aria-hidden="true">哨</span>
+          <span class="brand-name">{{ app_name }}</span>
+        </button>
+        <button id="sidebar-close" class="icon-btn icon-btn-dark mobile-only" type="button" aria-label="关闭菜单">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="功能">
+        <button class="nav-item" type="button" data-action="goto" data-view="overview" data-nav="overview">
+          <span class="nav-icon" data-icon="grid" aria-hidden="true"></span><span>总览</span>
+        </button>
+        <button class="nav-item" type="button" data-action="goto" data-view="assignments" data-nav="assignments">
+          <span class="nav-icon" data-icon="list" aria-hidden="true"></span><span>作业清单</span>
+          <span class="nav-count" id="nav-count-assignments"></span>
+        </button>
+        <button class="nav-item" type="button" data-action="goto" data-view="accounts" data-nav="accounts">
+          <span class="nav-icon" data-icon="user" aria-hidden="true"></span><span>账号管理</span>
+        </button>
+        <button class="nav-item" type="button" data-action="goto" data-view="reminders" data-nav="reminders">
+          <span class="nav-icon" data-icon="mail" aria-hidden="true"></span><span>提醒记录</span>
+        </button>
+        <button class="nav-item" type="button" data-action="goto" data-view="settings" data-nav="settings">
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>系统设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">
+          <span>监控账号</span>
+          <button id="add-account-mini" class="mini-add" type="button" aria-label="添加账号">+</button>
+        </div>
+        <div id="sidebar-accounts" class="sidebar-accounts"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="service-line">
+          <span id="service-dot" class="status-dot is-muted"></span>
+          <span id="service-text">连接中…</span>
+        </div>
+        <div class="service-meta">
+          <span>{{ '演示模式' if demo else '只读监控' }}</span>
+          <span class="mono">v{{ version }}</span>
+        </div>
+        <button id="logout-btn" class="sidebar-logout" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open" class="icon-btn mobile-only" type="button" aria-label="打开菜单">
+            <span class="hamburger" aria-hidden="true"></span>
+          </button>
+          <div>
+            <p id="page-kicker" class="eyebrow">MONITOR</p>
+            <h1 id="page-title">总览</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="readonly-pill"><span class="pulse"></span>只读查询</span>
+          <button id="refresh-btn" class="icon-btn" type="button" aria-label="刷新数据" title="刷新数据">
+            <span class="refresh-glyph" aria-hidden="true"></span>
+          </button>
+          <button id="topbar-add" class="btn btn-primary btn-small" type="button">添加账号</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="view-root" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+services:
+  sentinel:
+    build:
+      context: .
+      network: host
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: xxt-sentinel:1.0.0
+    container_name: xxt-sentinel
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    ports:
+      # 默认只绑定本机，请用 Caddy/Nginx 提供 HTTPS 后访问。
+      # 局域网直接访问可把 .env 的 XXT_BIND_IP 改成 NAS 的局域网 IP。
+      - "${XXT_BIND_IP:-127.0.0.1}:8080:8080"
+    volumes:
+      - xxt_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 256
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  xxt_data:
+    name: xxt_sentinel_data

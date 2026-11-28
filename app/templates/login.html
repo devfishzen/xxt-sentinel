@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>登录 · {{ app_name }}</title>
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/login.js" defer></script>
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-story" aria-label="产品介绍">
+      <div class="brand brand-on-dark">
+        <span class="brand-mark" aria-hidden="true">哨</span>
+        <span class="brand-name">{{ app_name }}</span>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow eyebrow-light">READ-ONLY · HOMEWORK WATCH</p>
+        <h1>作业不会消失，<br>但你可以先知道。</h1>
+        <p class="story-lead">安静地替你看着学习通。只读取作业与截止时间，不签到、不答题、不提交。</p>
+        <ul class="story-points">
+          <li><span class="point-dot"></span>多账号并列监控，互不打扰</li>
+          <li><span class="point-dot"></span>按剩余时间分级邮件提醒</li>
+          <li><span class="point-dot"></span>凭据加密落盘，数据只在你的服务器</li>
+        </ul>
+      </div>
+      <div class="story-foot">
+        <span>为自律，而不是为代写。</span>
+        <span class="mono">v{{ version }}</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="brand login-mobile-brand">
+        <span class="brand-mark" aria-hidden="true">哨</span>
+        <span class="brand-name">{{ app_name }}</span>
+      </div>
+      <div class="login-card">
+        <div class="login-heading">
+          <p class="eyebrow">ADMIN CONSOLE</p>
+          <h2>进入监控面板</h2>
+          <p>输入部署时设置的管理密码。</p>
+        </div>
+        {% if demo %}<div class="notice notice-soft">当前为演示模式，数据不会连接学习通。</div>{% endif %}
+        <form id="login-form" class="form-stack" autocomplete="on">
+          <label class="field">
+            <span class="field-label">管理密码</span>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" required minlength="1"
+                     autocomplete="current-password" placeholder="••••••••••••" spellcheck="false">
+              <button class="ghost-icon" type="button" id="toggle-password" aria-label="显示密码">显示</button>
+            </div>
+          </label>
+          <div class="login-session-note">
+            <span class="session-clock" aria-hidden="true"></span>
+            <span>登录成功后会<strong>记住此设备</strong>，再次打开无需重复输入密码；可在面板内退出登录。</span>
+          </div>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">
+            <span>登录</span>
+          </button>
+        </form>
+        <div class="login-hint">
+          <span class="lock-glyph" aria-hidden="true"></span>
+          密码只用于本机校验，不会写入数据库或发送到外部。
+        </div>
+      </div>
+      <p class="login-meta">自托管 · Docker · 单管理员 · 仅只读查询</p>
+    </section>
+  </main>
+</body>
+</html>
