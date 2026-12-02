@@ -14,8 +14,8 @@ services:
       - .env
     ports:
       # 默认只绑定本机，请用 Caddy/Nginx 提供 HTTPS 后访问。
-      # 局域网直接访问可把 .env 的 XXT_BIND_IP 改成 NAS 的局域网 IP。
-      - "${XXT_BIND_IP:-127.0.0.1}:8080:8080"
+      # 局域网直连可改 XXT_BIND_IP；宿主机端口被占用时改 XXT_HOST_PORT。
+      - "${XXT_BIND_IP:-127.0.0.1}:${XXT_HOST_PORT:-8080}:8080"
     volumes:
       - xxt_data:/data
     read_only: true

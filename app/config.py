@@ -29,6 +29,7 @@ class Settings:
     allowed_hosts: list[str] = field(default_factory=lambda: _split_hosts(os.environ.get("XXT_ALLOWED_HOSTS", "*")))
     demo: bool = field(default_factory=lambda: _env_bool("XXT_DEMO", False))
     demo_seed: bool = field(default_factory=lambda: _env_bool("XXT_DEMO_SEED", False))
+    email_enabled: bool = field(default_factory=lambda: _env_bool("XXT_EMAIL_ENABLED", True))
     bind_host: str = field(default_factory=lambda: os.environ.get("XXT_BIND", "0.0.0.0"))
     port: int = field(default_factory=lambda: int(os.environ.get("XXT_PORT", "8080")))
     # Browser cookies are capped at 400 days; this is the device-memory window.

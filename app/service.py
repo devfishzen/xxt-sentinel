@@ -228,8 +228,9 @@ class SentinelService:
             )
             account_id = int(cur.lastrowid)
             conn.execute(
-                "INSERT INTO account_settings(account_id, email_to) VALUES(?, ?)",
-                (account_id, email_to),
+                "INSERT INTO account_settings(account_id, email_to, email_enabled) "
+                "VALUES(?, ?, ?)",
+                (account_id, email_to, 1 if self.settings.email_enabled else 0),
             )
         self._log("info", "account", f"添加账号「{name}」", account_id)
         return self.get_account(account_id) or {}
@@ -991,6 +992,8 @@ class SentinelService:
     ) -> int:
         acct = acct or self._account(account_id)
         if not acct:
+            return 0
+        if not self.settings.email_enabled:
             return 0
         if course_keys is not None and not course_keys:
             return 0
